@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Neo-Brutalism Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #FAFAF9;
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Shapes */
+        .bg-shapes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border: 4px solid #000;
+        }
+
+        .shape1 {
+            top: 80px;
+            left: 40px;
+            width: 256px;
+            height: 256px;
+            background: #FACC15;
+            animation: rotate-scale 20s infinite linear;
+        }
+
+        .shape2 {
+            top: 160px;
+            right: 80px;
+            width: 192px;
+            height: 192px;
+            background: #22D3EE;
+            transform: rotate(45deg);
+            animation: rotate-continuous 15s infinite linear;
+        }
+
+        .shape3 {
+            bottom: 80px;
+            left: 25%;
+            width: 224px;
+            height: 224px;
+            background: #EC4899;
+            animation: float-shape 25s infinite ease-in-out;
+        }
+
+        .shape4 {
+            top: 50%;
+            right: 25%;
+            width: 160px;
+            height: 160px;
+            background: #84CC16;
+            transform: rotate(12deg);
+            animation: rotate-scale-alt 18s infinite ease-in-out;
+        }
+
+        @keyframes rotate-scale {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(90deg) scale(1.1); }
+        }
+
+        @keyframes rotate-continuous {
+            0% { transform: rotate(45deg); }
+            100% { transform: rotate(405deg); }
+        }
+
+        @keyframes float-shape {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(50px, -30px); }
+            66% { transform: translate(0, -30px); }
+        }
+
+        @keyframes rotate-scale-alt {
+            0%, 100% { transform: rotate(12deg) scale(1); }
+            50% { transform: rotate(102deg) scale(1.2); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #FACC15;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+            font-weight: 700;
+            font-size: 18px;
+            transform: rotate(-2deg);
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            transform: rotate(2deg) scale(1.05);
+        }
+
+        h1 {
+            font-size: 96px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            text-shadow: 6px 6px 0px rgba(255, 59, 148, 0.4), -6px -6px 0px rgba(59, 255, 255, 0.4);
+            line-height: 1;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .hero-text {
+            font-size: 24px;
+            margin-bottom: 48px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #1F2937;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border: 4px solid #000;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 8px;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+        }
+
+        .btn-secondary {
+            background: #22D3EE;
+            color: #000;
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+        }
+
+        .btn-secondary:hover {
+            background: #67E8F9;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .section-white {
+            background: #fff;
+            border-top: 4px solid #000;
+            border-bottom: 4px solid #000;
+        }
+
+        .section-title {
+            display: inline-block;
+            padding: 16px 32px;
+            font-size: 48px;
+            font-weight: 900;
+            border: 4px solid #000;
+            margin-bottom: 24px;
+        }
+
+        .title-pink {
+            background: #EC4899;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            transform: rotate(2deg);
+        }
+
+        .title-lime {
+            background: #84CC16;
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+            transform: rotate(-1deg);
+        }
+
+        .title-cyan {
+            background: #22D3EE;
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+            transform: rotate(2deg);
+        }
+
+        .title-yellow {
+            background: #FACC15;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+            transform: rotate(-2deg);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .about-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #1F2937;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .social-link {
+            padding: 16px;
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link:hover {
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+            transform: translate(-2px, -2px);
+        }
+
+        .social-link.yellow { background: #FACC15; }
+        .social-link.cyan { background: #22D3EE; }
+        .social-link.lime { background: #84CC16; }
+
+        /* Image Container */
+        .image-container {
+            position: relative;
+            transform: rotate(3deg);
+            transition: transform 0.3s;
+        }
+
+        .image-container:hover {
+            transform: rotate(0deg);
+        }
+
+        .image-bg {
+            position: absolute;
+            inset: -16px;
+            background: #FACC15;
+            border: 4px solid #000;
+            transform: rotate(-3deg);
+        }
+
+        .profile-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 4px solid #000;
+            box-shadow: 12px 12px 0px rgba(0,0,0,1);
+        }
+
+        .image-badge {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            padding: 12px 24px;
+            background: #EC4899;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+            font-weight: 900;
+            transform: rotate(-5deg);
+            transition: all 0.3s;
+        }
+
+        .image-badge:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .skill-tag {
+            padding: 12px 24px;
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            box-shadow: 6px 6px 0px rgba(0,0,0,1);
+            transform: translate(-2px, -2px) scale(1.05);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .cert-card {
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .cert-card:hover {
+            box-shadow: 12px 12px 0px rgba(0,0,0,1);
+            transform: translate(-2px, -2px);
+        }
+
+        .cert-stripe {
+            height: 12px;
+        }
+
+        .cert-stripe.yellow { background: #FACC15; }
+        .cert-stripe.cyan { background: #22D3EE; }
+        .cert-stripe.pink { background: #EC4899; }
+        .cert-stripe.lime { background: #84CC16; }
+
+        .cert-content {
+            padding: 24px;
+        }
+
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .cert-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .cert-org {
+            font-size: 18px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .cert-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .cert-details {
+            margin: 16px 0;
+        }
+
+        .cert-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #4B5563;
+        }
+
+        .cert-bullet {
+            width: 8px;
+            height: 8px;
+            background: #000;
+            transform: rotate(45deg);
+        }
+
+        .cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #000;
+            color: #fff;
+            border: 3px solid #000;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .cert-link:hover {
+            background: #1F2937;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .contact-title {
+            display: inline-block;
+            padding: 24px 48px;
+            background: #EC4899;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+            font-size: 64px;
+            font-weight: 900;
+            transform: rotate(-2deg);
+            margin-bottom: 32px;
+        }
+
+        .contact-text {
+            font-size: 28px;
+            font-weight: 500;
+            color: #1F2937;
+            margin-bottom: 48px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-contact {
+            padding: 32px 48px;
+            font-size: 32px;
+            background: #FACC15;
+            box-shadow: 10px 10px 0px rgba(0,0,0,1);
+        }
+
+        .btn-contact:hover {
+            background: #FDE047;
+            box-shadow: 14px 14px 0px rgba(0,0,0,1);
+            transform: translate(-2px, -2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 4px solid #000;
+        }
+
+        footer p {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        footer .small {
+            font-size: 16px;
+            font-weight: 500;
+            color: #9CA3AF;
+        }
+
+        /* Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .icon-lg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .icon-xl {
+            width: 40px;
+            height: 40px;
+        }
+
+        .icon-xxl {
+            width: 48px;
+            height: 48px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 56px; }
+            h2 { font-size: 32px; }
+            .hero-text { font-size: 18px; }
+            .section-title { font-size: 32px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: 1fr; }
+            .contact-title { font-size: 40px; padding: 16px 32px; }
+            .btn { padding: 16px 24px; font-size: 16px; }
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="shape shape4"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">AVAILABLE FOR WORK</div>
+            <h1>IHSAN MUBARAK P.T</h1>
+            <h2>Full Stack Developer</h2>
+            <p class="hero-text">
+                Crafting digital experiences that push boundaries and break conventions.
+                Building the future, one pixel at a time.
+            </p>
+            <div>
+                <a href__="mailto:your@email.com" class="btn btn-primary">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    GET IN TOUCH
+                </a>
+                <a href="IHSAN_MUBARAK (1).pdf" class="btn btn-secondary">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    DOWNLOAD RESUME
+                </a>
+            </div>
+            <div class="scroll-indicator">
+                <svg class="icon-xxl" viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-white fade-in">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <div class="section-title title-pink">ABOUT ME</div>
+                    <p class="about-text">
+                        <!-- I'm a passionate developer with a love for creating bold, innovative digital experiences. 
+                        With 5+ years of experience, I specialize in building scalable applications that don't 
+                        just work—they make an impact. -->
+                        Highly motivated and detail-oriented Software Engineer with a strong foundation in Python, Django, and full-stack
+web development. Passionate about building efficient, user-focused software solutions. Demonstrates solid problemsolving skills and a commitment to continuous learning and collaboration.
+                    </p>
+                    <p class="about-text">
+                        My approach combines technical excellence with creative design thinking. I believe 
+                        in pushing boundaries and challenging conventions to create something truly unique.
+                    </p>
+                    <div class="social-links">
+                        <a href__="#" class="social-link yellow">
+                            <svg class="icon-lg" viewBox="0 0 24 24">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ihsan-mubarak-p-t-251346366/" class="social-link cyan">
+                            <svg class="icon-lg" viewBox="0 0 24 24">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                        <!-- <a href__="#" class="social-link lime">
+                            <svg class="icon-lg" viewBox="0 0 24 24">
+                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </a> -->
+                        <a href="https://www.instagram.com/_mubarak_ihsan" class="social-link lime" target="_blank">
+                            <svg class="icon-lg" viewBox="0 0 24 24">
+                                <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10z"/>
+                                <path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6a3 3 0 0 1 0-6z"/>
+                                <circle cx="17.5" cy="6.5" r="1.5"/>
+                            </svg>
+                        </a>
+
+                    </div>
+                </div>
+                <div class="image-container">
+                    <div class="image-bg"></div>
+                    <img src="20250425_220720.jpg" alt="Professional" class="profile-image">
+                    <div class="image-badge">THAT'S ME! 👋</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section fade-in">
+        <div class="container" style="text-align: center;">
+            <div class="section-title title-lime">SKILLS & TECH</div>
+            <div class="skills-grid">
+                <div class="skill-tag">Programming in C</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">Django</div>
+                <div class="skill-tag">PostgreSQL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section section-white fade-in">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 64px;">
+                <div class="section-title title-cyan">CERTIFICATIONS</div>
+                <p class="about-text" style="max-width: 800px; margin: 24px auto 0;">
+                    Professional credentials and achievements that validate my expertise
+                </p>
+            </div>
+
+            <div class="cert-grid">
+                <!-- Certification 1 -->
+                <div class="cert-card">
+                    <div class="cert-stripe yellow"></div>
+                    <div class="cert-content">
+                        <div class="cert-header">
+                            <div>
+                                <h3 class="cert-title">AWS Certified Solutions Architect</h3>
+                                <p class="cert-org">Amazon Web Services</p>
+                            </div>
+                            <svg class="icon-xl" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>Date: <strong>2024</strong></span>
+                            </div>
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>ID: <strong style="font-family: monospace;">ABC123XYZ</strong></span>
+                            </div>
+                        </div>
+                        <a href__="#" class="cert-link">
+                            VERIFY
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certification 2 -->
+                <div class="cert-card">
+                    <div class="cert-stripe cyan"></div>
+                    <div class="cert-content">
+                        <div class="cert-header">
+                            <div>
+                                <h3 class="cert-title">Google Cloud Professional</h3>
+                                <p class="cert-org">Google Cloud</p>
+                            </div>
+                            <svg class="icon-xl" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>Date: <strong>2023</strong></span>
+                            </div>
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>ID: <strong style="font-family: monospace;">GCP-2023-456</strong></span>
+                            </div>
+                        </div>
+                        <a href__="#" class="cert-link">
+                            VERIFY
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certification 3 -->
+                <div class="cert-card">
+                    <div class="cert-stripe pink"></div>
+                    <div class="cert-content">
+                        <div class="cert-header">
+                            <div>
+                                <h3 class="cert-title">Certified Kubernetes Administrator</h3>
+                                <p class="cert-org">Cloud Native Computing Foundation</p>
+                            </div>
+                            <svg class="icon-xl" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>Date: <strong>2023</strong></span>
+                            </div>
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>ID: <strong style="font-family: monospace;">CKA-789-2023</strong></span>
+                            </div>
+                        </div>
+                        <a href__="#" class="cert-link">
+                            VERIFY
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certification 4 -->
+                <div class="cert-card">
+                    <div class="cert-stripe lime"></div>
+                    <div class="cert-content">
+                        <div class="cert-header">
+                            <div>
+                                <h3 class="cert-title">Professional Scrum Master</h3>
+                                <p class="cert-org">Scrum.org</p>
+                            </div>
+                            <svg class="icon-xl" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>Date: <strong>2022</strong></span>
+                            </div>
+                            <div class="cert-detail">
+                                <div class="cert-bullet"></div>
+                                <span>ID: <strong style="font-family: monospace;">PSM-001-2022</strong></span>
+                            </div>
+                        </div>
+                        <a href__="#" class="cert-link">
+                            VERIFY
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section fade-in">
+        <div class="container">
+            <div class="contact-title">LET'S WORK!</div>
+            <p class="contact-text">
+                Got a project in mind? Let's create something amazing together.
+            </p>
+            <a href="mailto:ihsanmubarak040@gmail.com" class="btn btn-contact">
+                <svg class="icon-xl" viewBox="0 0 24 24">
+                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                CONTACT ME
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 IHSAN MUBARAK. ALL RIGHTS RESERVED.</p>
+        <p class="small">THANK YOU ❤️</p>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
